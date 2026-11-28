@@ -14,7 +14,7 @@ from translations import TRANSLATIONS, CURRENCIES
 load_dotenv()
 MAIL_USERNAME = os.environ.get("MAIL_USERNAME")
 MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD")
-print(f"DEBUG: username={MAIL_USERNAME}, password_length={len(MAIL_PASSWORD) if MAIL_PASSWORD else 'None'}")
+
 
 app = Flask(__name__)
 app.config["SESSION_PERMANENT"] = False

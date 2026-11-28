@@ -2,7 +2,6 @@
 
 A bilingual (English / Persian) web app for logging shared expenses and instantly seeing who owes whom. Built for trips, roommates and friends, with a smart algorithm that settles everyone up in the **fewest possible transactions**.
 
-
 > Final project for **CS50x**.
 
 ## ✨ Features
@@ -32,7 +31,6 @@ A bilingual (English / Persian) web app for logging shared expenses and instantl
 - **Database:** SQLite
 - **Frontend:** Jinja2 templates, vanilla CSS and JavaScript
 
-
 ## ▶️ Getting Started
 
 ### 1. Clone the repository
@@ -50,13 +48,22 @@ pip install -r requirements.txt
 
 ### 3. Configure environment variables
 
-Copy the example file and fill in your own values:
+Copy the example file:
 
 ```bash
 cp .env.example .env
 ```
 
-The `.env` file holds the email address and a **Gmail App Password** used to send invoice emails. It is never committed to the repository.
+Then edit `.env` and fill in:
+
+| Variable | Description |
+|---|---|
+| `MAIL_USERNAME` | Gmail address used to send invoice emails |
+| `MAIL_PASSWORD` | Gmail **App Password** (not your regular password) |
+
+To create an App Password, enable 2-Step Verification on your Google account, then generate one at [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords).
+
+> The `.env` file is ignored by Git and is never committed.
 
 ### 4. Create the database
 

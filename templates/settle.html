@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('settle') }}{% endblock %}
+{% block main %}
+<h1>{{ t('settle_up_title') }}</h1>
+{% if transactions %}
+<div class="grid">
+    {% for debtor_id, debtor_name, creditor_id, creditor_name, amount in transactions %}
+    <div class="card settlement-card" id="settlement-{{ debtor_id }}-{{ creditor_id }}">
+        <div class="settlement-text">
+            <strong>{{ debtor_name }}</strong> {{ t('owes') }} <strong>{{ amount|commas }}</strong> {{ t('to') }} <strong>{{ creditor_name }}</strong>
+        </div>
+
+        <label class="checkbox-label settlement-checkbox">
+            <input type="checkbox" onchange="toggleConfirm('{{ debtor_id }}-{{ creditor_id }}')">
+            {{ t('mark_as_paid_checkbox') }}
+        </label>
+
+        <form action="/mark_settled" method="post" class="confirm-form" id="confirm-form-{{ debtor_id }}-{{ creditor_id }}" style="display:none">
+            <input type="hidden" name="payer_id" value="{{ debtor_id }}">
+            <input type="hidden" name="payee_id" value="{{ creditor_id }}">
+            <input type="hidden" name="amount" value="{{ amount }}">
+            <button type="submit" class="btn-small btn-confirm">{{ t('confirm') }}</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>{{ t('all_settled') }}</p>
+{% endif %}
+{% endblock %}

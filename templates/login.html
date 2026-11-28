@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('login') }}{% endblock %}
+{% block main %}
+<div class="card form-card">
+    <h1>{{ t('login') }}</h1>
+    <form action="/login" method="post">
+        <input name="username" type="text" placeholder="{{ t('username') }}" required autofocus>
+        <input name="password" type="password" placeholder="{{ t('password') }}" required>
+        <button type="submit">{{ t('login') }}</button>
+    </form>
+    <p>{{ t('no_account') }} <a href="/register">{{ t('sign_up') }}</a></p>
+</div>
+{% endblock %}

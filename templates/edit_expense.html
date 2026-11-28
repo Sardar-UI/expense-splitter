@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('edit_expense_title') }}{% endblock %}
+{% block main %}
+<div class="card form-card">
+    <h1>{{ t('edit_expense_title') }}</h1>
+    <form action="/edit_expense/{{ expense.id }}" method="post" id="expense-form">
+        <input name="description" type="text" value="{{ expense.description }}" required class="themed-input">
+
+        <div id="equal-amount-wrapper" style="{% if not is_equal %}display:none{% endif %}">
+            <input type="text" id="amount-visible" inputmode="numeric" value="{{ expense.amount }}" class="themed-input">
+        </div>
+        <div id="custom-total-wrapper" style="{% if is_equal %}display:none{% endif %}">
+            <div class="computed-total">{{ t('total_amount') }}: <span id="computed-total-display">{{ expense.amount }}</span></div>
+        </div>
+        <input type="hidden" name="amount" id="amount-hidden" value="{{ expense.amount }}">
+
+        <select name="currency" required class="themed-input">
+            {% for c in currencies %}
+            <option value="{{ c }}" {% if c == expense.currency %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+        </select>
+
+        <label>{{ t('paid_by') }}:</label>
+        <select name="paid_by" required class="themed-input">
+            {% for p in people %}
+            <option value="{{ p.id }}" {% if p.id == expense.paid_by %}selected{% endif %}>{{ p.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>{{ t('split_mode') }}:</label>
+        <div class="split-mode-toggle">
+            <label><input type="radio" name="split_mode" value="equal" {% if is_equal %}checked{% endif %} onclick="switchSplitMode('equal')"> {{ t('split_equal') }}</label>
+            <label><input type="radio" name="split_mode" value="custom" {% if not is_equal %}checked{% endif %} onclick="switchSplitMode('custom')"> {{ t('split_custom') }}</label>
+        </div>
+
+        <label>{{ t('split_between') }}:</label>
+        <div id="participants-list">
+            {% for p in people %}
+            <div class="participant-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" class="participant-checkbox" name="participants" value="{{ p.id }}"
+                        {% if p.id in participant_ids %}checked{% endif %} onchange="onParticipantToggle(this)">
+                    {{ p.name }}
+                </label>
+                <input type="text" inputmode="numeric" class="custom-share-input themed-input" data-person="{{ p.id }}"
+                    name="custom_share_{{ p.id }}"
+                    value="{{ split_map.get(p.id, '') }}"
+                    placeholder="0"
+                    style="{% if is_equal %}display:none{% endif %}"
+                    oninput="onCustomShareInput(this)"
+                    {% if p.id not in participant_ids %}disabled{% endif %}>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="submit">{{ t('save') }}</button>
+    </form>
+</div>
+{% endblock %}

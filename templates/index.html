@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+{% block title %}{{ t('home') }}{% endblock %}
+{% block main %}
+<h1>{{ t('balances') }}</h1>
+<div class="grid">
+    {% for p in people %}
+    {% set amount = balances.get(p.id, 0) %}
+    <div class="card balance-card {% if amount > 0 %}positive{% elif amount < 0 %}negative{% endif %}">
+        <h3>{{ p.name }}</h3>
+            {% if amount > 0 %}
+                <p>{{ amount|commas }} {{ t('is_owed') }}</p>
+            {% elif amount < 0 %}
+                <p>{{ (-amount)|commas }} {{ t('you_owe') }}</p>
+            <form action="/send_invoice/{{ p.id }}" method="post">
+                <button type="submit" class="btn-small">{{ t('send_invoice') }}</button>
+            </form>
+        {% else %}
+            <p>{{ t('all_settled') }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<h2>{{ t('recent_transactions') }}</h2>
+<table>
+    <tr>
+        <th>{{ t('description') }}</th>
+        <th>{{ t('amount') }}</th>
+        <th>{{ t('currency') }}</th>
+        <th>{{ t('paid_by') }}</th>
+        <th>{{ t('date') }}</th>
+        <th></th>
+    </tr>
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.description }}</td>
+        <td>{{ e.amount|commas }}</td>
+        <td>{{ e.currency }}</td>
+        <td>{{ e.payer }}</td>
+        <td>{{ e.date }}</td>
+        <td>
+            <div class="menu-wrapper">
+                <button type="button" class="menu-dots" onclick="toggleMenu('exp-{{ e.id }}')" aria-label="menu">⋮</button>
+                <div class="menu-dropdown" id="menu-exp-{{ e.id }}">
+                    <a href="/edit_expense/{{ e.id }}">{{ t('edit') }}</a>
+                    <form action="/delete_expense/{{ e.id }}" method="post"
+                          onsubmit="return confirm('{{ t('confirm_delete_expense') }}')">
+                        <button type="submit" class="danger">{{ t('delete') }}</button>
+                    </form>
+                </div>
+            </div>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

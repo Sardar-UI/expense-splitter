@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - {{ t('app_name') }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">{{ t('app_name') }}</a>
+        <div class="nav-links">
+            {% if session.user_id %}
+                <a href="/">{{ t('home') }}</a>
+                <a href="/people">{{ t('people') }}</a>
+                <a href="/add_expense">{{ t('add_expense') }}</a>
+                <a href="/settle">{{ t('settle') }}</a>
+                <a href="/logout">{{ t('logout') }}</a>
+            {% else %}
+                <a href="/login">{{ t('login') }}</a>
+                <a href="/register">{{ t('register') }}</a>
+            {% endif %}
+
+            <div class="lang-switch">
+                <a href="/set_language/en" class="{% if lang == 'en' %}active{% endif %}">EN</a>
+                <span>/</span>
+                <a href="/set_language/fa" class="{% if lang == 'fa' %}active{% endif %}">فا</a>
+            </div>
+
+            <button id="theme-toggle" aria-label="Toggle theme">◐</button>
+        </div>
+    </nav>
+
+    {% for message in get_flashed_messages() %}
+        <div class="flash">{{ t(message) }}</div>
+    {% endfor %}
+
+    <main>
+        {% block main %}{% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

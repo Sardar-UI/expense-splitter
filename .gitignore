@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Database & sessions
+*.db
+flask_session/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Misc
+.DS_Store
+*.log
